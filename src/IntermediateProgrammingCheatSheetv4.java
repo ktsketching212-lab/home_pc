@@ -32,7 +32,7 @@ import java.io.FileReader;       // Connects to a file for reading (Week 3)
 import java.io.FileWriter;       // Connects to a file for writing (Week 3)
 import java.io.IOException;      // Handles file input/output errors (Week 3)
 
-public class IntermediateProgrammingCheatSheet {
+public class IntermediateProgrammingCheatSheetv4 {
 
     public static void main(String[] args) {
 
