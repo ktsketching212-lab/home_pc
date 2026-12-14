@@ -461,3 +461,43 @@ public class TestPractice {
     }
 }
 */
+
+/*
+ public static void addCourse(Scanner input, ArrayList<String> courses) {
+
+        System.out.println("\n\tADD NEW COURSE");
+
+        System.out.print("Enter course code: ");
+        String code = input.nextLine();
+
+        System.out.print("Enter course description: ");
+        String description = input.nextLine();
+
+        System.out.print("Enter units: ");
+        String units = input.nextLine();
+
+        System.out.print("Enter prerequisite: ");
+        String prerequisite = input.nextLine();
+
+
+        String courseRecord = code + "|" + description + "|" + units + "|" + prerequisite;
+
+
+        courses.add(courseRecord);
+
+
+        try (BufferedWriter writer =
+             new BufferedWriter(new FileWriter(getFileName(), true))) {
+
+            writer.write(courseRecord);
+            writer.newLine();
+
+            System.out.println("\nCourse information saved successfully!");
+
+        } catch (IOException e) {
+
+            System.out.println("File error: " + e.getMessage());
+        }
+    }
+
+ */
