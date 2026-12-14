@@ -463,7 +463,74 @@ public class TestPractice {
 */
 
 /*
- public static void addCourse(Scanner input, ArrayList<String> courses) {
+import java.io.BufferedWriter;
+import java.io.BufferedReader;
+import java.io.FileWriter;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class FileMA {
+
+    public static void main(String[] args) {
+
+        Scanner input = new Scanner(System.in);
+
+
+        ArrayList<String> courses = new ArrayList<String>();
+
+
+        loadCourses(courses);
+
+        int choice;
+
+        do {
+
+            displayMenu();
+
+            System.out.print("\nEnter your choice: ");
+            choice = input.nextInt();
+            input.nextLine();
+
+            if (choice == 1) {
+                addCourse(input, courses);
+
+            } else if (choice == 2) {
+                viewCourses(courses);
+
+            } else if (choice == 3) {
+                searchCourse(input, courses);
+
+            } else if (choice == 4) {
+                displaySummary(courses);
+
+            } else if (choice == 5) {
+                System.out.println("\nThank you for using the Course Record Management System!");
+
+            } else {
+                System.out.println("\nInvalid choice! Please select 1 to 5.");
+            }
+
+        } while (choice != 5);
+
+        input.close();
+    }
+
+    public static void displayMenu() {
+
+
+        System.out.println("    COURSE RECORD MANAGEMENT");
+
+        System.out.println("1] Add New Course");
+        System.out.println("2] View Course Records");
+        System.out.println("3] Search Course Records");
+        System.out.println("4] View Course Summary");
+        System.out.println("5] Exit");
+    }
+
+
+    public static void addCourse(Scanner input, ArrayList<String> courses) {
 
         System.out.println("\n\tADD NEW COURSE");
 
@@ -499,6 +566,7 @@ public class TestPractice {
             System.out.println("File error: " + e.getMessage());
         }
     }
+
 
     public static void viewCourses(ArrayList<String> courses) {
 
@@ -633,6 +701,5 @@ public class TestPractice {
         return "courses.txt";
     }
 }
-
 
  */
