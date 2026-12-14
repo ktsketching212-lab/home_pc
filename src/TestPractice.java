@@ -3,21 +3,38 @@ import java.rmi.server.UID;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-public class TestPractice {
+public class TestPractice{
+	static void operations(){
+		System.out.println("===========Operation===========");
+		System.out.println("(add) add students");
+		System.out.println("(list) list all students");
+		System.out.println("(search) search a student");
+		System.out.println("(exit) exit program");
+		System.out.println("==============================");
+	}
 
-	static void addUser(String UID, String Name){
-
+	static void addStud(String student){
 		try (BufferedWriter writer = new BufferedWriter(new FileWriter("students.txt", true))) {
-			writer.write(UID + " | " + Name);
+			writer.write(student);
 			writer.newLine();
-			System.out.println("Student saved");
 
 		} catch (IOException e) {
-			System.out.println("Error adding student");
+
+			System.out.println("File error: " + e.getMessage());
+		}
+	}
+	static void listAll(){
+		try (BufferedReader reader = new BufferedReader(new FileReader("students.txt"))) {
+			String line;
+			System.out.println("===Entire Student List===");
+			while ((line = reader.readLine()) != null){
+				System.out.println(" > " + line);
+			}
+		} catch (IOException e) {
+			System.out.println("Error Searching student");
 		}
 	}
 	static void searchUID(String UID){
-
 		try (BufferedReader reader = new BufferedReader(new FileReader("students.txt"))) {
 			boolean found = false;
 
@@ -34,63 +51,65 @@ public class TestPractice {
 		} catch (IOException e) {
 			System.out.println("Error Searching student");
 		}
-	}
-	static void list(){
-		try (BufferedReader reader = new BufferedReader(new FileReader("students.txt"))) {
-			String line;
-			System.out.println("=Entire List=");
-			while ((line = reader.readLine()) != null){
-				System.out.println(" > " + line);
-			}
-		} catch (IOException e) {
-			System.out.println("Error Searching student");
-		}
+
 	}
 
-
-	public static void main(String[] args) {
+	public static void main(String[] args){
 		Scanner sc = new Scanner(System.in);
-
-		while(true){
-			System.out.println("\n(add) add a student");
-			System.out.println("(list) show entire list");
-			System.out.println("(search) search a student");
-			System.out.println("(exit) exit program");
-			System.out.print("\nInput the operation you want > ");
+		boolean life = true;
+		while(life){
+			operations();
+			System.out.print("Pick an operation > ");
 			String opt = sc.nextLine().trim();
 
-			if (opt.equalsIgnoreCase("add")){
-				System.out.print("Input student New Unique UID > ");
+			if(opt.equalsIgnoreCase("add")){
+				System.out.print("Input Unique ID > ");
 				String UID = sc.nextLine();
 
-				System.out.print("Input student Full Name > ");
-				String Name = sc.nextLine();
+				System.out.print("Input First Name > ");
+				String NAME = sc.nextLine();
 
-				addUser(UID, Name);
-			}
+				System.out.print("Input Last Name > ");
+				String LAST = sc.nextLine();
 
-			else if(opt.equalsIgnoreCase("search")){
-				System.out.print("Input student Unique UID > ");
-				String searchUID = sc.nextLine();
+				String newStudent = (UID + " | " + NAME + ", " + LAST);
+				addStud(newStudent);
 
-				searchUID(searchUID);
 			}
 			else if(opt.equalsIgnoreCase("list")){
-				list();
-				System.out.println("\n");
+				listAll();
 			}
-
+			else if(opt.equalsIgnoreCase("search")){
+				System.out.print("Input student ID > ");
+				String searchUID = sc.nextLine();
+				searchUID(searchUID);
+			}
 			else if(opt.equalsIgnoreCase("exit")){
-				System.out.println("Closing program...");
+				System.out.println("Exiting...");
 				break;
 			}
 			else{
-				System.out.println("\nInput a valid choice");
+				System.out.println("Invalid Option");
+				while(true){
+					System.out.print("Try again? (y)(n) > ");
+					String retry = sc.nextLine().strip();
+					if(retry.equalsIgnoreCase("n")){
+						System.out.println("Exiting...");
+						life = false;
+						break;
+					}
+					else if(retry.equalsIgnoreCase("y")){
+						break;
+					}
+					else{
+						System.out.println("please pick a valid option");
+					}
+				}
+
 			}
-
 		}
-		sc.close();
 
-		}
+
+
 	}
-
+}
