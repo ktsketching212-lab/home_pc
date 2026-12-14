@@ -805,24 +805,48 @@ public class TestPractice {
  */
 
 /*
-import java.io.*;
-import java.rmi.server.UID;
-import java.util.ArrayList;
+
+import java.io.BufferedWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class TestPractice{
 	static void operations(){
 		System.out.println("===========Operation===========");
-		System.out.println("(add) add students");
-		System.out.println("(list) list all students");
+		System.out.println("(add)    add students");
+		System.out.println("(list)   list all students");
 		System.out.println("(search) search a student");
-		System.out.println("(exit) exit program");
+		System.out.println("(exit)   exit program");
 		System.out.println("==============================");
 	}
 
 	static void addStud(String student){
+		int highestUID = 0;
+		try (BufferedReader reader = new BufferedReader(new FileReader("students.txt"))) {
+			String line;
+
+			while ((line = reader.readLine()) != null) {
+				String UID = line.split(" \\| ")[0];
+				int currentUID = Integer.parseInt(UID);
+
+				if (currentUID > highestUID) {
+					highestUID = currentUID;
+				}
+			}
+
+		} catch (IOException e) {
+			System.out.println("File error: " + e.getMessage());
+			return;
+		}
+
+		int UID = highestUID + 1;
+
+
 		try (BufferedWriter writer = new BufferedWriter(new FileWriter("students.txt", true))) {
-			writer.write(student);
+			writer.write(UID + " | " + student);
 			writer.newLine();
 
 		} catch (IOException e) {
@@ -835,7 +859,7 @@ public class TestPractice{
 			String line;
 			System.out.println("===Entire Student List===");
 			while ((line = reader.readLine()) != null){
-				System.out.println(" > " + line);
+				System.out.println(" " + line);
 			}
 		} catch (IOException e) {
 			System.out.println("Error Searching student");
@@ -848,7 +872,8 @@ public class TestPractice{
 			String line;
 			while ((line = reader.readLine()) != null){
 				if(line.startsWith(UID + " | ")){
-					System.out.println("Student found > " + line);
+					System.out.println("Student found");
+					System.out.println(line);
 					found = true;
 				}
 			}
@@ -869,17 +894,15 @@ public class TestPractice{
 			System.out.print("Pick an operation > ");
 			String opt = sc.nextLine().trim();
 
+			System.out.println("\n");
 			if(opt.equalsIgnoreCase("add")){
-				System.out.print("Input Unique ID > ");
-				String UID = sc.nextLine();
-
 				System.out.print("Input First Name > ");
 				String NAME = sc.nextLine();
 
 				System.out.print("Input Last Name > ");
 				String LAST = sc.nextLine();
 
-				String newStudent = (UID + " | " + NAME + " | " + LAST);
+				String newStudent = (NAME + ", " + LAST);
 				addStud(newStudent);
 
 			}
@@ -914,6 +937,7 @@ public class TestPractice{
 				}
 
 			}
+			System.out.println("\n");
 		}
 
 
