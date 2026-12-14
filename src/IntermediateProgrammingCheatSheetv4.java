@@ -500,4 +500,139 @@ public class TestPractice {
         }
     }
 
+    public static void viewCourses(ArrayList<String> courses) {
+
+        System.out.println("\n\tCOURSE RECORDS");
+
+        if (courses.isEmpty()) {
+
+            System.out.println("No course records found.");
+
+        } else {
+
+            for (int i = 0; i < courses.size(); i++) {
+
+                String[] details = courses.get(i).split("\\|", -1);
+
+                System.out.println("Course Code: " + details[0]);
+                System.out.println("Description: " + details[1]);
+                System.out.println("Units: " + details[2]);
+                System.out.println("Prerequisite: " + details[3]);
+
+            }
+        }
+    }
+
+    public static void searchCourse(Scanner input, ArrayList<String> courses) {
+
+        System.out.println("\n\tSEARCH COURSE RECORDS");
+
+        System.out.print("Enter course code to search: ");
+        String searchCode = input.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < courses.size(); i++) {
+
+            String[] details = courses.get(i).split("\\|", -1);
+
+            if (details[0].equalsIgnoreCase(searchCode.trim())) {
+
+
+                System.out.println("       COURSE RECORD FOUND");
+
+                System.out.println("Course Code: " + details[0]);
+                System.out.println("Description: " + details[1]);
+                System.out.println("Units: " + details[2]);
+                System.out.println("Prerequisite: " + details[3]);
+
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("\nCourse record not found.");
+        }
+    }
+
+
+    public static void displaySummary(ArrayList<String> courses) {
+
+
+        System.out.println("          COURSE SUMMARY");
+
+
+        int totalCourses = courses.size();
+        double totalUnits = 0;
+        int validUnitEntries = 0;
+
+        if (courses.isEmpty()) {
+
+            System.out.println("No course records available.");
+
+        } else {
+
+            for (int i = 0; i < courses.size(); i++) {
+
+                String[] details = courses.get(i).split("\\|", -1);
+
+                try {
+                    totalUnits += Double.parseDouble(details[2].trim());
+                    validUnitEntries++;
+                } catch (NumberFormatException e) {
+                    // Ignore a units entry that is not a valid number.
+                }
+            }
+
+            System.out.println("Total Number of Courses: " + totalCourses);
+
+            if (validUnitEntries == totalCourses) {
+                System.out.println("Total Units: " + totalUnits);
+            } else {
+                System.out.println("Total Units: Could not be calculated for all records.");
+                System.out.println("Please check that every units entry is numeric.");
+            }
+
+            System.out.println("\nCOURSE LIST:");
+
+            for (int i = 0; i < courses.size(); i++) {
+
+                String[] details = courses.get(i).split("\\|", -1);
+
+                System.out.println((i + 1) + ". " + details[0]
+                        + " - " + details[1]
+                        + " (" + details[2] + " units)");
+            }
+        }
+
+        System.out.println("==================================");
+    }
+
+
+    public static void loadCourses(ArrayList<String> courses) {
+
+        try (BufferedReader reader =
+             new BufferedReader(new FileReader(getFileName()))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                if (!line.trim().isEmpty()) {
+                    courses.add(line);
+                }
+            }
+
+        } catch (IOException e) {
+
+        }
+    }
+    public static String getFileName() {
+
+        return "courses.txt";
+    }
+}
+
+
  */
